@@ -8,12 +8,13 @@ services:
     expose:
       - '3000'
     healthcheck:
-      test: ['CMD', 'curl', '-f', 'http://localhost:80']
+      test: ['CMD', 'curl', '-f', 'http://localhost:3000']
       interval: 10m
       retries: 3
     volumes:
+      - .:/rails
       - uploads:/rails/uploads #Мб убрать тк как будут просто сразу в БД идти
-    command: ./bin/rails server -b 0.0.0.0 -p 80
+    command: ./bin/rails server -b 0.0.0.0 -p 3000
     stdin_open: true
     tty: true
 
